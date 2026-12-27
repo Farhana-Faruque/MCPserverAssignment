@@ -2,7 +2,7 @@
 
 Name: Kazi Farhana Faruque
 Roll: 1506
-Repository URL: (fill in after pushing)
+Repository URL: https://github.com/Farhana-Faruque/MCPserverAssignment
 
 ## My card
 
