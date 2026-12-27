@@ -1,0 +1,33 @@
+{"ts": "2026-12-27T05:29:47+00:00", "tool": "search_notices", "args": {"query": "CSE 4115 midterm cancelled", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:29:56+00:00", "tool": "search_notices", "args": {"query": "midterm cancelled", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:30:00+00:00", "tool": "search_notices", "args": {"query": "cancelled midterm", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:32:52+00:00", "tool": "search_notices", "args": {"query": "CSE 4115 midterm cancelled", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:01+00:00", "tool": "search_notices", "args": {"query": "midterm cancelled", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:04+00:00", "tool": "search_notices", "args": {"query": "cancelled", "max_results": 5}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:08+00:00", "tool": "get_notice", "args": {"notice_id": "IIT-2026-155"}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:12+00:00", "tool": "search_notices", "args": {"query": "প্রোগ্রামিং ক্লাব", "max_results": 3}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:16+00:00", "tool": "search_notices", "args": {"query": "the", "max_results": 20}, "role": "faculty"}
+{"ts": "2026-12-27T05:33:51+00:00", "tool": "search_notices", "args": {"query": "CSE 4115 midterm", "max_results": 3}, "role": "student"}
+{"ts": "2026-12-27T05:33:59+00:00", "tool": "search_notices", "args": {"query": "question paper submission deadline", "max_results": 10}, "role": "student"}
+{"ts": "2026-12-27T05:34:08+00:00", "tool": "search_notices", "args": {"query": "CSE 4115 midterm", "max_results": 3}, "role": "student"}
+{"ts": "2026-12-27T05:34:36+00:00", "tool": "search_notices", "args": {"query": "question paper deadline", "max_results": 10}, "role": "student"}
+{"ts": "2026-12-27T05:34:44+00:00", "tool": "search_notices", "args": {"query": "question paper deadline", "max_results": 10}, "role": "faculty"}
+{"ts": "2026-12-27T05:34:47+00:00", "tool": "search_notices", "args": {"query": "question paper", "max_results": 10}, "role": "student"}
+{"ts": "2026-12-27T05:34:51+00:00", "tool": "get_notice", "args": {"notice_id": "IIT-2026-206"}, "role": "student"}
+{"ts": "2026-12-27T05:34:55+00:00", "tool": "notices", "args": {"action": "publish", "text": "x"}, "role": "faculty"}
+{"ts": "2026-12-27T05:35:55+00:00", "tool": "notices", "args": {"action": "delete", "text": "IIT-2026-117"}, "role": "faculty"}
+{"ts": "2026-12-27T05:36:03+00:00", "tool": "search_notices", "args": {"query": "midterm", "max_results": 2}, "role": "student"}
+{"ts": "2026-12-27T05:36:07+00:00", "tool": "find_notice", "args": {"notice_id": "IIT-2026-140"}, "role": "student"}
+{"ts": "2026-12-27T05:36:11+00:00", "tool": "find_notice", "args": {"notice_id": "IIT-2026-999"}, "role": "student"}
+{"ts": "2026-12-27T05:36:33+00:00", "tool": "search_notices", "args": {"query": "midterm", "max_results": 2}, "role": "student"}
+{"ts": "2026-12-27T05:36:55+00:00", "tool": "search_notices", "args": {"query": "midterm", "max_results": 2}, "role": "student"}
+{"ts": "2026-12-27T05:37:54+00:00", "tool": "search_notices", "args": {"query": "exam", "max_results": 3}, "role": "student"}
+{"ts": "2026-12-27T05:38:02+00:00", "tool": "find_notice", "args": {"notice_id": "IIT-2026-206"}, "role": "student"}
+{"ts": "2026-12-27T05:38:05+00:00", "tool": "get_notice", "args": {"notice_id": "IIT-2026-140"}, "role": "student"}
+{"ts": "2026-12-27T05:38:09+00:00", "tool": "notices", "args": {"action": "search", "text": "exam"}, "role": "student"}
+{"ts": "2026-12-27T05:38:09+00:00", "tool": "search_notices", "args": {"query": "exam", "max_results": 5}, "role": "student"}
+{"ts": "2026-12-27T05:38:13+00:00", "tool": "search_notices", "args": {"query": "exam", "max_results": 3}, "role": "faculty"}
+{"ts": "2026-12-27T05:38:17+00:00", "tool": "find_notice", "args": {"notice_id": "IIT-2026-206"}, "role": "faculty"}
+{"ts": "2026-12-27T05:38:21+00:00", "tool": "get_notice", "args": {"notice_id": "IIT-2026-140"}, "role": "faculty"}
+{"ts": "2026-12-27T05:38:24+00:00", "tool": "notices", "args": {"action": "search", "text": "exam"}, "role": "faculty"}
+{"ts": "2026-12-27T05:38:24+00:00", "tool": "search_notices", "args": {"query": "exam", "max_results": 5}, "role": "faculty"}
