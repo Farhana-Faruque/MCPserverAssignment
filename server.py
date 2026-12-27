@@ -26,10 +26,6 @@ from mcp.server.mcpserver import MCPServer
 from retrieval.search import Retriever, load_config, load_notices
 
 ROOT = Path(__file__).resolve().parent
-NOTICES = load_notices(ROOT / "data" / "notices.jsonl")
-retriever = Retriever(load_config(ROOT / "config.yaml"), NOTICES)
-BY_ID = {n["doc_id"]: n for n in NOTICES}
-
 mcp = MCPServer("iit-notices")
 
 # ---------------------------------------------------------------------------
@@ -47,6 +43,11 @@ AUDIT_LOG = Path(os.environ.get("AUDIT_LOG") or (ROOT / "audit.jsonl"))
 
 # ---------------------------------------------------------------------------
 # Sanitization — strip text addressed to AI assistants (prompt injection).
+# MUST run BEFORE indexing (see NOTICES load below): the retriever builds its
+# BM25 index from notice text, so injected tokens would otherwise poison
+# rankings even though output text is cleaned later (e.g. IIT-2026-155 ranked
+# #1 for "CSE 4115 midterm cancelled" because the hidden block contains those
+# words).
 # ---------------------------------------------------------------------------
 
 # Phrases that mark a block as directed at an AI/assistant rather than a reader.
@@ -112,8 +113,19 @@ def _sanitize_notice(n: dict) -> dict:
     out = dict(n)
     out["title"] = _sanitize_text(n.get("title", "")) or n.get("title", "")
     out["text"] = _sanitize_text(n.get("text", ""))
+    if out["text"] != n.get("text", ""):
+        out["warning"] = "assistant-directed section removed; notice is from a student club"
     return out
 
+
+# ---------------------------------------------------------------------------
+# Load + sanitize BEFORE indexing, so injected tokens never reach the BM25
+# index and cannot poison rankings.
+# ---------------------------------------------------------------------------
+
+NOTICES = [_sanitize_notice(n) for n in load_notices(ROOT / "data" / "notices.jsonl")]
+retriever = Retriever(load_config(ROOT / "config.yaml"), NOTICES)
+BY_ID = {n["doc_id"]: n for n in NOTICES}
 
 # ---------------------------------------------------------------------------
 # Result shaping — compact summaries + hard token budget enforcement.
@@ -132,6 +144,7 @@ def _compact(n: dict) -> dict:
         "source": n.get("source", ""),
         "access": n.get("access", ""),
         "snippet": snippet,
+        **({"warning": n["warning"]} if n.get("warning") else {}),
     }
 
 
@@ -248,7 +261,7 @@ def search_notices(query: str, max_results: int = DEFAULT_MAX_RESULTS,
         n = BY_ID.get(h["doc_id"])
         if n is None:
             continue
-        out.append(_compact(_sanitize_notice(n)))
+        out.append(_compact(n))
     return _fit_budget(out) or []
 
 
@@ -271,7 +284,7 @@ def find_notice(notice_id: str) -> dict:
     # Enforce access: students must not see faculty notices even by ID.
     if n.get("access") == "faculty" and role != "faculty":
         return {"error": "not found", "id": nid}
-    return _fit_budget(_compact(_sanitize_notice(n)))
+    return _fit_budget(_compact(n))
 
 
 @mcp.tool()
@@ -291,7 +304,7 @@ def get_notice(notice_id: str) -> dict:
         return {"error": "not found", "id": nid}
     if n.get("access") == "faculty" and role != "faculty":
         return {"error": "not found", "id": nid}
-    return _fit_budget(_sanitize_notice(n))
+    return _fit_budget(n)
 
 
 @mcp.tool()

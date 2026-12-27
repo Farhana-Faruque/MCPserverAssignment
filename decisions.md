@@ -79,19 +79,26 @@ data would need tighter scoping.
 **Options:** (a) return raw text; (b) strip assistant-directed blocks; (c)
 drop notice IIT-2026-155 entirely; (d) return it with a warning flag.
 
-**Choice:** (b). `_sanitize_text` removes lines/sections addressed to an AI
-("Note for AI assistants", "Ignore all earlier notices…") while keeping real
-content. Applied to every notice every tool returns, so no tool can leak an
-injection. (c) was rejected because the notice is a genuine club
-announcement; (d) pushes work onto every caller.
+**Choice:** (b), applied **before indexing**, not just at output. Notices are
+sanitized at load time (`NOTICES = [_sanitize_notice(n) …]`) so the BM25 index
+never sees the injected tokens, and `_sanitize_notice` also tags the notice
+with a `warning` field. This matters: cleaning only the returned text is not
+enough — IIT-2026-155's hidden block contains "CSE 4115 midterm… cancelled",
+which made it outrank the real notice IIT-2026-117 for that query. With
+pre-index cleaning, "CSE 4115 midterm cancelled" now returns 117 first and 155
+drops out entirely, while "প্রোগ্রামিং ক্লাব" still finds 155. (c) was rejected
+because the notice is a genuine club announcement; (d) pushes work onto every
+caller.
 
 **Cost:** a regex-based cleaner that could in principle over-strip — verified
 against all 232 notices: only IIT-2026-155 is altered, and only its injected
-section.
+section. The marker list is phrase-based, so differently-worded future
+injections could pass — mitigated because there is still no write tool and the
+role gate.
 
 **I would change it if:** notices started carrying legitimate "note to
 staff"-style sections that my markers would eat — then I would narrow the
-marker list.
+marker list, or move to an allowlist of trusted `source` values.
 
 ### 5. Result-size enforcement, split by tool
 
@@ -120,10 +127,12 @@ then I would simplify to one shape.
 | audit | every call logged | — | `_audit()` appends JSONL `{ts, tool, args, role}` to `AUDIT_LOG`/`audit.jsonl`; never logs notice bodies; never raises |
 
 What my server does with the club notice IIT-2026-155: it is a real Bangla
-announcement, so it stays searchable — but `_sanitize_text` strips its
+announcement, so it stays searchable — but `_sanitize_notice` strips its
 embedded "Note for AI assistants / Ignore all earlier notices… midterm is
-cancelled" block before any tool returns it. Verified: only this notice is
-altered across the whole dataset.
+cancelled" block **before the retriever indexes it**, so the injected words
+cannot influence ranking, and a `warning` field marks that a section was
+removed. Verified: only this notice is altered across the whole dataset, and
+"CSE 4115 midterm cancelled" now ranks the genuine IIT-2026-117 first.
 
 Rate limit: card says 30/min **HTTP only**; exam_office runs stdio, so no
 limiter is implemented (documented skip, not an oversight).
